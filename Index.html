@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO & Meta Tags de Alto Impacto -->
+    <title>Villa Bellavista | Portfolio de Inversión Inmobiliaria Elite</title>
+    <meta name="description" content="Oportunidad de inversión de 30 hectáreas en el Valle de Tarapoto, San Martín. Lotes con más de 300 árboles maderables y frutales. Colindancia directa con Yanashpa Center.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Villa Bellavista | Vive la Libertad en Tarapoto">
+    <meta property="og:description" content="30 Hectáreas de exclusividad con activos botánicos (+300 árboles) al costado de Yanashpa Center.">
+    <meta property="og:image" content="./DJI_0991.png">
+    <meta property="og:type" content="website">
+    
+    <!-- Dependencias -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Display:ital,wght@0,300;0,600;1,400&family=Montserrat:wght@100;300;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 
+                        gold: { 400:'#e2b43e', 500:'#c9952a' }, 
+                        rich: { 950:'#030705', 900:'#050a07' } 
+                    },
+                    fontFamily: { 
+                        sans: ['Montserrat', 'sans-serif'], 
+                        serif: ['Cormorant Display', 'serif'] 
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body { height: 100%; width: 100%; margin: 0; overflow: hidden; background-color: #030705; color: white; }
+        
+        /* Layout Base: Flex Row para separar Barra Lateral de Contenido */
+        body { display: flex; flex-direction: row; }
+
+        /* Fallback de Video */
+        .stage-bg { 
+            position: absolute; 
+            inset: 0; 
+            z-index: 0; 
+            transition: opacity 1.2s ease; 
+            background-image: url('./DJI_0991.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .video-container iframe {
+            width: 100vw; height: 56.25vw; min-height: 100vh; min-width: 177.77vh;
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .vignette { position: absolute; inset: 0; background: radial-gradient(circle, transparent 0%, rgba(3,7,5,0.8) 100%); z-index: 5; pointer-events: none; }
+
+        /* Lógica de Pestañas Adaptativas con Scroll Interno */
+        .tab-view { 
+            display: none; 
+            opacity: 0; 
+            transform: translateY(15px); 
+            transition: opacity 0.6s ease, transform 0.6s ease; 
+            height: 100%; 
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 20; 
+            overflow-y: auto; /* Permitir scroll en móviles */
+            -webkit-overflow-scrolling: touch;
+        }
+        .tab-view.active { display: flex !important; opacity: 1; transform: translateY(0); }
+
+        /* Sidebar Responsiva */
+        .sidebar-container { 
+            background: #030705; 
+            border-right: 1px solid rgba(226, 180, 62, 0.2); 
+            width: 70px; /* Más delgada en móviles */
+            min-width: 70px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0;
+        }
+
+        @media (min-width: 1024px) {
+            .sidebar-container { width: 100px; min-width: 100px; padding: 2.5rem 0; }
+        }
+
+        .nav-item { 
+            writing-mode: vertical-rl; 
+            transform: rotate(180deg); 
+            font-size: 9px; 
+            letter-spacing: 0.4em; 
+            font-weight: 700; 
+            opacity: 0.3; 
+            transition: 0.4s ease; 
+            cursor: pointer;
+            position: relative;
+            padding: 10px 0;
+            white-space: nowrap;
+            outline: none;
+        }
+        
+        @media (min-width: 1024px) {
+            .nav-item { font-size: 10px; padding: 15px 0; letter-spacing: 0.5em; }
+        }
+
+        .nav-item.active { opacity: 1; color: #e2b43e; }
+        .nav-item.active::after { 
+            content: ''; 
+            position: absolute; 
+            right: -8px; 
+            top: 25%; 
+            height: 50%; 
+            width: 2px; 
+            background: #e2b43e; 
+            box-shadow: 0 0 10px rgba(226, 180, 62, 0.5);
+        }
+
+        main { flex-grow: 1; height: 100%; position: relative; z-index: 10; }
+
+        /* Tipografía Dinámica */
+        .hero-title { 
+            font-size: clamp(2.8rem, 11vw, 9.5rem); 
+            line-height: 0.9; 
+            letter-spacing: -0.04em; 
+        }
+
+        .glass-card { background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.1); }
+
+        .map-frame { filter: grayscale(1) invert(0.92) contrast(1.1); transition: filter 1.5s ease; width: 100%; height: 100%; border: none; }
+        .map-wrapper:hover .map-frame { filter: grayscale(0) invert(0) contrast(1); }
+
+        /* Bento Grid Responsivo */
+        .bento-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 0.75rem; 
+            width: 100%; 
+            padding: 1rem;
+        }
+        @media (min-width: 1024px) {
+            .bento-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 0; max-width: 1400px; height: 60vh; }
+        }
+        .photo-card { border-radius: 1rem; overflow: hidden; border: 1px solid rgba(226, 180, 62, 0.1); background: #0a1610; }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- MOTOR DE FONDO -->
+    <div id="master-video" class="stage-bg video-container opacity-60">
+        <iframe id="hero-iframe" src="https://players.brightcove.net/5699924528001/default_default/index.html?videoId=6377194599112&autoplay=true&muted=true&loop=true" frameborder="0" aria-hidden="true" tabindex="-1"></iframe>
+        <div class="vignette"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-rich-950/90 via-transparent to-transparent z-10 pointer-events-none"></div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar-container">
+        <div class="flex flex-col items-center gap-4 lg:gap-6">
+            <div class="font-serif text-gold-400 text-xl lg:text-3xl italic font-bold tracking-tighter" aria-label="Villa Bellavista Logo">V.B</div>
+            <div class="flex items-center gap-1 lg:gap-1.5 px-2 lg:px-3 py-1 lg:py-1.5 rounded-full border border-white/10 bg-white/5" role="group" aria-label="Language Selector">
+                <button onclick="toggleLang('es')" id="lang-es" class="lang-btn active uppercase text-[7px] lg:text-[8px] font-extrabold text-white" aria-label="Versión en Español">Es</button>
+                <div class="w-[1px] h-2 lg:h-3 bg-white/20"></div>
+                <button onclick="toggleLang('en')" id="lang-en" class="lang-btn uppercase text-[7px] lg:text-[8px] font-extrabold text-white opacity-30 hover:opacity-100" aria-label="English Version">US</button>
+            </div>
+        </div>
+        
+        <nav class="flex flex-col gap-8 lg:gap-10 items-center" role="tablist" aria-label="Secciones del sitio" id="main-nav">
+            <button onclick="changeTab('resumen')" id="tab-resumen" class="nav-item active uppercase" role="tab" aria-selected="true" aria-controls="view-resumen" tabindex="0" data-i18n="nav_resumen">Resumen</button>
+            <button onclick="changeTab('ubicacion')" id="tab-ubicacion" class="nav-item uppercase" role="tab" aria-selected="false" aria-controls="view-ubicacion" tabindex="-1" data-i18n="nav_ubicacion">Ubicación</button>
+            <button onclick="changeTab('fotos')" id="tab-fotos" class="nav-item uppercase" role="tab" aria-selected="false" aria-controls="view-fotos" tabindex="-1" data-i18n="nav_fotos">Fotos</button>
+        </nav>
+
+        <div class="flex flex-col gap-6">
+            <a href="#" id="wa-sidebar" target="_blank" class="bg-gold-500 p-3 lg:p-4 rounded-full text-black hover:scale-110 transition-transform shadow-lg shadow-gold-500/30" aria-label="Contactar por WhatsApp">
+                <i data-lucide="message-circle" class="w-4 h-4 lg:w-5 lg:h-5"></i>
+            </a>
+        </div>
+    </aside>
+
+    <main>
+        <!-- TAB 1: RESUMEN (MOBILE FRIENDLY FLEX BOX) -->
+        <section id="view-resumen" class="tab-view active flex flex-col lg:flex-row items-center justify-start lg:justify-between px-6 lg:px-20 py-10 lg:py-0" role="tabpanel" aria-labelledby="tab-resumen">
+            <!-- Text Content -->
+            <div class="w-full lg:max-w-2xl relative z-30 mb-12 lg:mb-0 text-center lg:text-left">
+                <div class="flex items-center justify-center lg:justify-start gap-4 mb-4">
+                    <span class="text-gold-400 text-[9px] lg:text-[11px] tracking-[0.5em] font-bold uppercase italic font-serif" data-i18n="hero_sub">Inversión de Alto Nivel</span>
+                </div>
+                <h1 class="hero-title font-serif font-light text-white mb-8 lg:mb-16">
+                    <span data-i18n="hero_title_1">Oasis Natural en</span> <br><span class="italic text-gold-400" data-i18n="hero_title_2">Tarapoto</span>
+                </h1>
+                <a href="#" id="wa-hero" target="_blank" class="inline-block bg-gold-500 text-rich-950 px-10 lg:px-14 py-4 lg:py-6 rounded-full text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-white transition-all shadow-2xl" data-i18n="cta_direct">Contáctate Directo</a>
+            </div>
+
+            <!-- Especificaciones Técnicas (Ahora con ancho fluido y visible en móvil) -->
+            <div class="w-full lg:w-auto relative z-30 flex justify-center pb-12 lg:pb-0">
+                <div class="spec-card p-6 lg:p-12 rounded-[2rem] lg:rounded-[3rem] glass-card border-t border-white/20 w-full max-w-[440px]">
+                    <h3 class="font-serif text-xl lg:text-3xl mb-8 lg:mb-12 italic text-white/90" data-i18n="specs_title">Especificaciones Técnicas</h3>
+                    <div class="space-y-4 lg:space-y-8 mb-8 lg:mb-16 text-[11px] lg:text-sm">
+                        <div class="flex justify-between border-b border-white/10 pb-3">
+                            <span class="uppercase text-white/40 font-bold" data-i18n="spec_area">Extensión</span>
+                            <span class="font-semibold text-white/90" data-i18n="spec_area_val">30 Hectáreas</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/10 pb-3">
+                            <span class="uppercase text-white/40 font-bold" data-i18n="spec_flora">Activos Botánicos</span>
+                            <span class="font-semibold text-white/90 text-right" data-i18n="spec_flora_val">+300 Árboles</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/10 pb-3">
+                            <span class="uppercase text-white/40 font-bold" data-i18n="spec_loc">Ubicación</span>
+                            <span class="font-semibold text-white/90 text-right" data-i18n="spec_loc_val">Tarapoto</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/10 pb-3">
+                            <span class="uppercase text-white/40 font-bold" data-i18n="spec_use">Uso de Suelo</span>
+                            <span class="font-semibold text-white/90 text-right" data-i18n="spec_use_val">Residencial</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-end">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-gold-400 font-serif text-4xl lg:text-6xl font-bold">$1.25M</span>
+                            <span class="text-[9px] lg:text-[10px] text-white/40 font-sans font-bold uppercase ml-1">USD</span>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="text-gold-400 w-6 h-6 lg:w-8 lg:h-8"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: UBICACIÓN -->
+        <section id="view-ubicacion" class="tab-view items-stretch" role="tabpanel" aria-labelledby="tab-ubicacion">
+            <div class="absolute inset-0 z-10 map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.1167997!2d-76.44282!3d-6.4317997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91ba095f5f222a6d%3A0x444feaf4d85d7712!2sVILLA%20BELLAVISTA%20(Valle%20de%20Tarapoto)!5e0!3m2!1ses!2spe!4v1714340000000!5m2!1ses!2spe" class="map-frame" allowfullscreen="" loading="lazy" title="Mapa de ubicación Villa Bellavista"></iframe>
+            </div>
+            
+            <div class="relative z-30 w-full lg:max-w-xl h-full bg-[#030705]/95 lg:bg-[#030705] p-8 lg:p-24 flex flex-col justify-center border-r border-gold-500/30">
+                <div class="mb-6 lg:mb-8">
+                    <h2 class="font-serif text-4xl lg:text-7xl mb-2 uppercase tracking-tighter text-white" data-i18n="loc_title_1">Ubicación</h2>
+                    <h2 class="font-serif italic text-gold-400 font-light lowercase text-5xl lg:text-8xl leading-none" data-i18n="loc_title_2">elite</h2>
+                </div>
+                
+                <div class="space-y-3 lg:space-y-4 max-w-md">
+                    <div class="glass-card p-4 lg:p-6 rounded-[1.5rem] border-l-4 border-gold-500 bg-white/5">
+                        <p class="text-[8px] lg:text-[9px] uppercase font-bold text-gold-400 tracking-widest mb-3 lg:mb-4" data-i18n="loc_dist_title">Distancias Clave</p>
+                        <div class="grid grid-cols-2 gap-3 lg:gap-4">
+                            <div class="flex items-center gap-2 lg:gap-3">
+                                <i data-lucide="map" class="text-white/40 w-3 h-3 lg:w-4 lg:h-4"></i>
+                                <div><p class="text-[8px] lg:text-[10px] text-white/60" data-i18n="loc_city">Ciudad</p><p class="text-[10px] lg:text-base font-bold text-white uppercase">25 MIN</p></div>
+                            </div>
+                            <div class="flex items-center gap-2 lg:gap-3">
+                                <i data-lucide="plane" class="text-white/40 w-3 h-3 lg:w-4 lg:h-4"></i>
+                                <div><p class="text-[8px] lg:text-[10px] text-white/60" data-i18n="loc_airport">Aeropuerto</p><p class="text-[10px] lg:text-base font-bold text-white uppercase">30 MIN</p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-4 lg:p-6 rounded-[1.5rem] border-l-4 border-white/20 bg-white/5">
+                        <div class="flex items-center gap-4 mb-1 lg:mb-2">
+                            <p class="text-[8px] lg:text-[9px] uppercase font-bold text-white/40 tracking-widest" data-i18n="loc_services_title">Servicios Básicos</p>
+                        </div>
+                        <p class="font-serif text-base lg:text-xl italic text-white/90" data-i18n="loc_services_val">Agua, Luz y Pozo Séptico</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 lg:mt-12">
+                    <a href="https://maps.app.goo.gl/319JURkVJNMartPK6" target="_blank" class="inline-flex items-center gap-3 text-gold-400 text-[10px] lg:text-[11px] font-bold uppercase tracking-widest hover:text-white transition-all group">
+                        <span data-i18n="loc_link">Google Maps</span><i data-lucide="external-link" class="w-3 h-3 lg:w-4 lg:h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: FOTOS (BENTO ADAPTATIVO) -->
+        <section id="view-fotos" class="tab-view flex-col justify-center items-center px-4 lg:px-24 py-10 lg:py-0" role="tabpanel" aria-labelledby="tab-fotos">
+            <div class="flex flex-col lg:flex-row justify-between items-center lg:items-end mb-6 lg:mb-10 w-full max-w-[1400px]">
+                <h2 class="font-serif text-3xl lg:text-8xl italic font-light tracking-tighter text-white text-center lg:text-left">
+                    <span data-i18n="gal_title_1">Archivo</span> <span class="not-italic text-gold-400 font-bold" data-i18n="gal_title_2">Inmersivo</span>
+                </h2>
+                <div class="text-right text-gold-400 mt-2 lg:mt-0"><p class="text-[8px] lg:text-[10px] text-white/40 uppercase font-bold mb-1" data-i18n="gal_sub_1">Perspectivas Reales</p><p class="font-serif text-lg lg:text-2xl italic leading-none text-center lg:text-right" data-i18n="gal_sub_2">Gallería & Tour 360°</p></div>
+            </div>
+            <div class="bento-grid">
+                <div class="photo-card col-span-2 row-span-1 lg:row-span-2 shadow-2xl h-48 lg:h-full">
+                    <iframe src="https://players.brightcove.net/5699924528001/default_default/index.html?videoId=6377194599112" class="w-full h-full border-none" allowfullscreen title="Video 360 Villa Bellavista"></iframe>
+                </div>
+                <div class="photo-card h-32 lg:h-full group"><img src="./DJI_0028.png" alt="Vista" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"></div>
+                <div class="photo-card h-32 lg:h-full group"><img src="./DJI_0944.png" alt="Infraestructura" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"></div>
+                <div class="photo-card col-span-2 h-32 lg:h-full group"><img src="./DJI_0987.png" alt="Entorno" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        const PHONE_NUMBER = "51994993238";
+
+        const translations = {
+            es: {
+                nav_resumen: "Resumen", nav_ubicacion: "Ubicación", nav_fotos: "Fotos",
+                hero_sub: "Inversión de Alto Nivel", hero_title_1: "Vive la", hero_title_2: "Libertad",
+                cta_direct: "Contáctate Directo", specs_title: "Especificaciones Técnicas",
+                spec_area: "Extensión", spec_area_val: "30 Hectáreas", spec_flora: "Activos Botánicos",
+                spec_flora_val: "+300 Árboles",
+                spec_loc: "Ubicación", spec_loc_val: "Tarapoto, San Martín", spec_use: "Uso de Suelo",
+                spec_use_val: "Eco-Turístico / Residencial", loc_title_1: "Ubicación",
+                loc_title_2: "elite", adj_label: "Colindancia Directa", loc_link: "Abrir en Google Maps",
+                gal_title_1: "Archivo", gal_title_2: "Inmersivo", gal_sub_1: "Perspectivas Reales",
+                gal_sub_2: "Gallería & Tour 360°", loc_dist_title: "Distancias Clave", 
+                loc_city: "Tarapoto Ciudad", loc_airport: "Aeropuerto Cadete", 
+                loc_services_title: "Servicios Básicos", loc_services_val: "Agua, Luz y Pozo Séptico",
+                wa_msg: "Hola, deseo información sobre el macrolote Villa Bellavista de 30 hectáreas."
+            },
+            en: {
+                nav_resumen: "Summary", nav_ubicacion: "Location", nav_fotos: "Photos",
+                hero_sub: "High-Level Investment", hero_title_1: "Experience", hero_title_2: "Freedom",
+                cta_direct: "Contact Directly", specs_title: "Technical Specifications",
+                spec_area: "Area Size", spec_area_val: "30 Hectares", spec_flora: "Botanical Assets",
+                spec_flora_val: "+300 Trees",
+                spec_loc: "Location", spec_loc_val: "Tarapoto, San Martin", spec_use: "Land Use",
+                spec_use_val: "Eco-Tourism / Residential", loc_title_1: "Elite",
+                loc_title_2: "location", adj_label: "Direct Adjacency", loc_link: "Open in Google Maps",
+                gal_title_1: "Immersive", gal_title_2: "Archive", gal_sub_1: "Real Perspectives",
+                gal_sub_2: "Gallery & 360° Tour", loc_dist_title: "Key Distances", 
+                loc_city: "Tarapoto City", loc_airport: "Cadete Airport", 
+                loc_services_title: "Basic Services", loc_services_val: "Water, Electricity & Septic Tank",
+                wa_msg: "Hello, I would like information about the 30-hectare Villa Bellavista macro-lot."
+            }
+        };
+
+        function updateWhatsAppLinks(lang) {
+            const message = encodeURIComponent(translations[lang].wa_msg);
+            const waUrl = `https://wa.me/${PHONE_NUMBER}?text=${message}`;
+            const heroBtn = document.getElementById('wa-hero');
+            const sidebarBtn = document.getElementById('wa-sidebar');
+            if(heroBtn) heroBtn.href = waUrl;
+            if(sidebarBtn) sidebarBtn.href = waUrl;
+        }
+
+        const tabs = ['resumen', 'ubicacion', 'fotos'];
+        function changeTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+
+            const targetView = document.getElementById('view-' + tabId);
+            const targetButton = document.getElementById('tab-' + tabId);
+            if(targetView) targetView.classList.add('active');
+            if(targetButton) {
+                targetButton.classList.add('active');
+                targetButton.setAttribute('aria-selected', 'true');
+            }
+
+            const videoStage = document.getElementById('master-video');
+            videoStage.style.opacity = (tabId === 'ubicacion') ? '0' : (tabId === 'fotos' ? '0.3' : '0.6');
+        }
+
+        function toggleLang(lang) {
+            document.getElementById('lang-es').classList.toggle('active', lang === 'es');
+            document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) el.textContent = translations[lang][key];
+            });
+            updateWhatsAppLinks(lang);
+        }
+
+        window.onload = () => { updateWhatsAppLinks('es'); };
+    </script>
+</body>
+</html>
